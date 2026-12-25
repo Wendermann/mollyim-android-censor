@@ -30,7 +30,7 @@ import org.thoughtcrime.securesms.conversation.v2.items.V2ConversationItemUtils.
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.Slide
-import org.signal.glide.load.resource.bitmap.PixelateTransformation
+import org.signal.glide.load.resource.bitmap.CensorTransformation
 
 /**
  * ImageView subclass that adds support for a foreground drawable and
@@ -188,7 +188,7 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
 
   private fun <T> RequestBuilder<T>.censorIfNeeded(): RequestBuilder<T> {
     return if (censorImagesApplied == true) {
-      transform(CenterInside(), PixelateTransformation())
+      transform(CenterInside(), CensorTransformation())
     } else {
       this
     }

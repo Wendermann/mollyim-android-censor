@@ -8,7 +8,7 @@
     <string name="preferences__block_unknown">Block unknown</string>
     <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Block users you\'ve never been in contact with and who are not saved in your contacts.</string>
     <string name="preferences__censor_image_thumbnails">Censor image thumbnails</string>
-    <string name="preferences__censor_image_thumbnails_summary">Pixelate image thumbnails in chats. Open an image full-screen to view it clearly.</string>
+    <string name="preferences__censor_image_thumbnails_summary">Hide image thumbnails in chats behind a gray field. Tap an image to view it full-screen.</string>
     <string name="preferences__passphrase_lock">Database encryption</string>
     <string name="preferences__protect_molly_database_with_a_passphrase">Protect Molly\'s database with a passphrase</string>
     <string name="preferences__automatic_lockdown">Automatic lockdown</string>

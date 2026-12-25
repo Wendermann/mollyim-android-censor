@@ -10,7 +10,7 @@ import android.graphics.Color
 import com.bumptech.glide.load.engine.bitmap_recycle.LruBitmapPool
 import java.security.MessageDigest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -18,10 +18,10 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE)
-class PixelateTransformationTest {
+class CensorTransformationTest {
 
   @Test
-  fun `pixelation preserves dimensions and produces uniform blocks`() {
+  fun `censor preserves dimensions and fills the entire bitmap gray`() {
     val source = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888)
 
     for (y in 0 until 8) {
@@ -30,23 +30,25 @@ class PixelateTransformationTest {
       }
     }
 
-    val result = PixelateTransformation(pixelSize = 4).transform(LruBitmapPool(1024), source, 8, 8)
+    val result = CensorTransformation().transform(LruBitmapPool(1024), source, 8, 8)
 
     assertEquals(8, result.width)
     assertEquals(8, result.height)
-    assertEquals(result.getPixel(0, 0), result.getPixel(3, 3))
-    assertEquals(result.getPixel(4, 4), result.getPixel(7, 7))
-    assertFalse(result.getPixel(0, 0) == result.getPixel(4, 4))
+    for (y in 0 until 8) {
+      for (x in 0 until 8) {
+        assertEquals(Color.LTGRAY, result.getPixel(x, y))
+      }
+    }
   }
 
   @Test
-  fun `cache key includes pixel size`() {
+  fun `cache key is stable`() {
     val first = MessageDigest.getInstance("SHA-256")
     val second = MessageDigest.getInstance("SHA-256")
 
-    PixelateTransformation(pixelSize = 4).updateDiskCacheKey(first)
-    PixelateTransformation(pixelSize = 8).updateDiskCacheKey(second)
+    CensorTransformation().updateDiskCacheKey(first)
+    CensorTransformation().updateDiskCacheKey(second)
 
-    assertFalse(first.digest().contentEquals(second.digest()))
+    assertTrue(first.digest().contentEquals(second.digest()))
   }
 }

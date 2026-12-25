@@ -69,7 +69,7 @@ import org.thoughtcrime.securesms.mms.VideoSlide;
 import org.thoughtcrime.securesms.stories.StoryTextPostModel;
 import org.thoughtcrime.securesms.util.AttachmentUtil;
 import org.thoughtcrime.securesms.util.MediaUtil;
-import org.signal.glide.load.resource.bitmap.PixelateTransformation;
+import org.signal.glide.load.resource.bitmap.CensorTransformation;
 import org.signal.core.util.Util;
 
 import java.util.Arrays;
@@ -837,9 +837,9 @@ public class ThumbnailView extends FrameLayout {
     }
 
     if (centerCrop) {
-      return request.transform(new CenterCrop(), new PixelateTransformation());
+      return request.transform(new CenterCrop(), new CensorTransformation());
     } else {
-      return request.transform(new PixelateTransformation());
+      return request.transform(new CensorTransformation());
     }
   }
 

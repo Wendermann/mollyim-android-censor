@@ -351,7 +351,7 @@
     <string name="ConversationItem_group_action_left">%1$s has left the group.</string>
     <string name="ConversationItem_send_paused">Send paused</string>
     <string name="ConversationItem_unable_to_open_media">Can\'t find an app able to open this media.</string>
-    <string name="ConversationItem_censored_image_thumbnail">Censored image thumbnail. Open full-screen to view.</string>
+    <string name="ConversationItem_censored_image_thumbnail">Hidden image thumbnail. Tap to view full-screen.</string>
     <string name="ConversationItem_copied_text">Copied %s</string>
     <string name="ConversationItem_from_s">from %s</string>
     <!-- Footer shown in legacy SMS message where %s is the name of the recipient the message is going to -->
