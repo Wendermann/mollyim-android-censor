@@ -20,6 +20,7 @@ data class PrivacySettingsState(
   val hasPhoneNumber: Boolean = true,
   val blockedCount: Int = 0,
   val blockUnknown: Boolean = false,
+  val imageCensorEnabled: Boolean = true,
   val showHiddenContacts: Boolean = false,
   val hiddenCount: Int = 0,
   val readReceipts: Boolean = false,

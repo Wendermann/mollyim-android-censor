@@ -6,6 +6,7 @@
 package org.thoughtcrime.securesms.keyvalue
 
 import android.content.Context
+import kotlinx.coroutines.flow.Flow
 import org.signal.core.util.StringStringSerializer
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.LegacySharedPrefs
@@ -29,6 +30,7 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
     const val UPDATE_APK_ENABLED = "pref_update_apk_enabled"
     const val UPDATE_APK_INCLUDE_BETA = "pref_update_apk_include_beta"
     const val BLOCK_UNKNOWN = "pref_block_unknown"
+    const val IMAGE_CENSOR_ENABLED = "pref_image_censor_enabled"
     const val BACKUP_INTERVAL = "pref_backup_interval"
     const val BACKUP_MAX_FILES = "pref_backup_max_files"
     const val PROXY_TYPE = "pref_proxy_type"
@@ -48,6 +50,11 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
   var updateApkEnabled: Boolean by booleanValue(UPDATE_APK_ENABLED, false)
   var updateApkIncludeBetaEnabled: Boolean by booleanValue(UPDATE_APK_INCLUDE_BETA, false)
   var blockUnknownEnabled: Boolean by booleanValue(BLOCK_UNKNOWN, false)
+
+  private val imageCensorEnabledValue = booleanValue(IMAGE_CENSOR_ENABLED, true)
+  var imageCensorEnabled: Boolean by imageCensorEnabledValue
+  val imageCensorEnabledFlow: Flow<Boolean> by lazy { imageCensorEnabledValue.toFlow() }
+
   var backupInterval: Long by longValue(BACKUP_INTERVAL, TimeUnit.DAYS.toMillis(1))
   var backupMaxFiles: Int by integerValue(BACKUP_MAX_FILES, 2)
   var hasSeenNetworkConfig: Boolean by booleanValue(NETWORK_CONFIG_SEEN, true)
@@ -79,6 +86,7 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
     UPDATE_APK_ENABLED,
     UPDATE_APK_INCLUDE_BETA,
     BLOCK_UNKNOWN,
+    IMAGE_CENSOR_ENABLED,
     BACKUP_INTERVAL,
     BACKUP_MAX_FILES,
     PROXY_TYPE,

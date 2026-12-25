@@ -123,6 +123,11 @@ class PrivacySettingsViewModel(
         refresh()
       }
 
+      is PrivacySettingsEvent.ImageCensorToggled -> {
+        PrivacySettingsRepository.setImageCensorEnabled(event.enabled)
+        refresh()
+      }
+
       is PrivacySettingsEvent.ScreenSecurityToggled -> {
         PrivacySettingsRepository.setScreenSecurityEnabled(event.enabled)
         refresh()
@@ -163,6 +168,7 @@ class PrivacySettingsViewModel(
       it.copy(
         hasPhoneNumber = PrivacySettingsRepository.hasPhoneNumber(),
         blockUnknown = PrivacySettingsRepository.isBlockUnknownEnabled(),
+        imageCensorEnabled = PrivacySettingsRepository.isImageCensorEnabled(),
         showHiddenContacts = PrivacySettingsRepository.isHiddenContactsAvailable(),
         readReceipts = PrivacySettingsRepository.isReadReceiptsEnabled(),
         typingIndicators = PrivacySettingsRepository.isTypingIndicatorsEnabled(),

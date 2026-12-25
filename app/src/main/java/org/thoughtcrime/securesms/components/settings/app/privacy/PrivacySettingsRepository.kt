@@ -47,6 +47,12 @@ object PrivacySettingsRepository {
     SignalStore.molly.blockUnknownEnabled = enabled
   }
 
+  fun isImageCensorEnabled(): Boolean = SignalStore.molly.imageCensorEnabled
+
+  fun setImageCensorEnabled(enabled: Boolean) {
+    SignalStore.molly.imageCensorEnabled = enabled
+  }
+
   fun isReadReceiptsEnabled(): Boolean = SignalStore.settings.isReadReceiptsEnabled
 
   suspend fun setReadReceiptsEnabled(enabled: Boolean) {
