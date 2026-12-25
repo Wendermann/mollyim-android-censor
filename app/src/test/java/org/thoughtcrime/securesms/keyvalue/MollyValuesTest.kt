@@ -98,6 +98,7 @@ class MollyValuesTest {
     val values = createValues(dataSet)
 
     assertTrue(values.logEnabled)
+    assertTrue(values.imageCensorEnabled)
     assertFalse(values.updateApkEnabled)
     assertFalse(dataSet.containsKey(MollyValues.LOG_ENABLED))
   }
@@ -142,6 +143,7 @@ class MollyValuesTest {
       MollyValues.UPDATE_APK_ENABLED,
       MollyValues.UPDATE_APK_INCLUDE_BETA,
       MollyValues.BLOCK_UNKNOWN,
+      MollyValues.IMAGE_CENSOR_ENABLED,
       MollyValues.BACKUP_INTERVAL,
       MollyValues.BACKUP_MAX_FILES,
       MollyValues.PROXY_TYPE,

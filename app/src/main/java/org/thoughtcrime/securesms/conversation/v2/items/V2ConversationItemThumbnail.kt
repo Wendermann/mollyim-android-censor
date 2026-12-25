@@ -19,6 +19,8 @@ import android.widget.ImageView
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.graphics.withTranslation
 import androidx.core.view.updateLayoutParams
+import com.bumptech.glide.RequestBuilder
+import com.bumptech.glide.load.resource.bitmap.CenterInside
 import com.bumptech.glide.request.target.CustomViewTarget
 import com.bumptech.glide.request.transition.Transition
 import org.signal.core.util.dp
@@ -26,7 +28,9 @@ import org.signal.glide.decryptableuri.DecryptableUri
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.conversation.v2.items.V2ConversationItemUtils.isThumbnailAtBottomOfBubble
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
+import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.Slide
+import org.signal.glide.load.resource.bitmap.PixelateTransformation
 
 /**
  * ImageView subclass that adds support for a foreground drawable and
@@ -58,6 +62,7 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
 
   private var thumbnailSlide: Slide? = null
   private var fastPreflightId: String? = null
+  private var censorImagesApplied: Boolean? = null
 
   private var placeholderTarget: PlaceholderTarget? = null
   private var thumbnailSize = UNSET_SIZE
@@ -108,12 +113,14 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
     val thumbnail = slideDeck.thumbnailSlides.first()
     val fastPreflightId = slideDeck.thumbnailSlides.first().fastPreflightId
 
-    if (thumbnail == thumbnailSlide && fastPreflightId == this.fastPreflightId) {
+    val censorImages = SignalStore.molly.imageCensorEnabled
+    if (thumbnail == thumbnailSlide && fastPreflightId == this.fastPreflightId && censorImagesApplied == censorImages) {
       return
     }
 
     thumbnailSlide = thumbnail
     this.fastPreflightId = fastPreflightId
+    censorImagesApplied = censorImages
 
     conversationContext.requestManager.clear(this)
 
@@ -152,6 +159,7 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
         .centerInside()
         .dontAnimate()
         .override(thumbnailSize.width, thumbnailSize.height)
+        .censorIfNeeded()
         .into(placeholderTarget)
 
       this.placeholderTarget = placeholderTarget
@@ -171,10 +179,19 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
         .centerInside()
         .dontAnimate()
         .override(thumbnailSize.width, thumbnailSize.height)
+        .censorIfNeeded()
         .into(this)
     }
 
     setDrawForegroundShade(mediaMessage.isThumbnailAtBottomOfBubble(context))
+  }
+
+  private fun <T> RequestBuilder<T>.censorIfNeeded(): RequestBuilder<T> {
+    return if (censorImagesApplied == true) {
+      transform(CenterInside(), PixelateTransformation())
+    } else {
+      this
+    }
   }
 
   private fun setDrawForegroundShade(drawForegroundShade: Boolean) {

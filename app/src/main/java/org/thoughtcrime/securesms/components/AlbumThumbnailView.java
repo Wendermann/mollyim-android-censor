@@ -37,6 +37,7 @@ public class AlbumThumbnailView extends FrameLayout {
   private @Nullable SlideClickListener    playVideoClickListener;
 
   private int currentSizeClass;
+  private boolean censorImages;
 
   private final int[] corners = new int[4];
 
@@ -111,6 +112,18 @@ public class AlbumThumbnailView extends FrameLayout {
     if (cellRoot != null) {
       for (int i = 0; i < cellRoot.getChildCount(); i++) {
         cellRoot.getChildAt(i).setBackgroundColor(color);
+      }
+    }
+  }
+
+  public void setCensorImages(boolean censorImages) {
+    this.censorImages = censorImages;
+
+    if (albumCellContainer.getChildCount() > 0) {
+      for (ThumbnailView cell : getCells()) {
+        if (cell != null) {
+          cell.setCensorImages(censorImages);
+        }
       }
     }
   }
@@ -296,6 +309,7 @@ public class AlbumThumbnailView extends FrameLayout {
       cell.setPlayVideoClickListener(playVideoClickListener);
     }
     cell.setOnLongClickListener(defaultLongClickListener);
+    cell.setCensorImages(censorImages);
     cell.setImageResource(requestManager, slide, showControls, false);
   }
 

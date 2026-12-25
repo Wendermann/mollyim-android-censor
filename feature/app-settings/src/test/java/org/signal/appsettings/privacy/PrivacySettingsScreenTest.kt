@@ -140,6 +140,16 @@ class PrivacySettingsScreenTest {
   }
 
   @Test
+  fun `toggling image censor emits ImageCensorToggled`() {
+    setContent(PrivacySettingsState(imageCensorEnabled = true))
+
+    scrollTo(PrivacySettingsTestTags.ROW_IMAGE_CENSOR)
+    composeTestRule.onNodeWithTag(PrivacySettingsTestTags.ROW_IMAGE_CENSOR).performClick()
+
+    assertThat(interactionEvents).containsExactly(PrivacySettingsEvent.ImageCensorToggled(false))
+  }
+
+  @Test
   fun `clicking the default timer row emits DefaultTimerClicked`() {
     setContent(PrivacySettingsState())
 

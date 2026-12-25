@@ -33,6 +33,7 @@ import com.google.android.material.color.MaterialColors;
 import com.bumptech.glide.RequestBuilder;
 import com.bumptech.glide.RequestManager;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.load.resource.bitmap.CenterCrop;
 import com.bumptech.glide.request.Request;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.RequestOptions;
@@ -68,6 +69,7 @@ import org.thoughtcrime.securesms.mms.VideoSlide;
 import org.thoughtcrime.securesms.stories.StoryTextPostModel;
 import org.thoughtcrime.securesms.util.AttachmentUtil;
 import org.thoughtcrime.securesms.util.MediaUtil;
+import org.signal.glide.load.resource.bitmap.PixelateTransformation;
 import org.signal.core.util.Util;
 
 import java.util.Arrays;
@@ -96,6 +98,7 @@ public class ThumbnailView extends FrameLayout {
   private final AppCompatImageView errorImage;
 
   private OnClickListener parentClickListener;
+  private boolean         censorImages;
 
   private boolean slideHasPlayOverlay;
   private boolean playOverlayForced;
@@ -357,6 +360,16 @@ public class ThumbnailView extends FrameLayout {
 
   public @Nullable Drawable getImageDrawable() {
     return image.getDrawable();
+  }
+
+  public void setCensorImages(boolean censorImages) {
+    if (this.censorImages != censorImages) {
+      slide = null;
+    }
+    this.censorImages = censorImages;
+    image.setContentDescription(censorImages
+                                 ? getContext().getString(R.string.ConversationItem_censored_image_thumbnail)
+                                 : getContext().getString(R.string.conversation_item__mms_image_description));
   }
 
   public void setBounds(int minWidth, int maxWidth, int minHeight, int maxHeight) {
@@ -728,6 +741,7 @@ public class ThumbnailView extends FrameLayout {
                                                               .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
                                                               .downsample(SignalDownsampleStrategy.CENTER_OUTSIDE_NO_UPSCALE)
                                                               .transition(withCrossFade()));
+    requestBuilder = applyCensor(requestBuilder, false);
 
     if (slide.hasSticker()) {
       requestBuilder = requestBuilder.set(ApngOptions.ANIMATE, true);
@@ -792,9 +806,9 @@ public class ThumbnailView extends FrameLayout {
 
     final RequestBuilder<Bitmap> resizedRequest = applySizing(bitmap.diskCacheStrategy(DiskCacheStrategy.NONE));
     if (placeholderBlur != null) {
-      return resizedRequest.centerCrop();
+      return applyCensor(resizedRequest.centerCrop(), true);
     } else {
-      return resizedRequest;
+      return applyCensor(resizedRequest, false);
     }
   }
 
@@ -811,9 +825,21 @@ public class ThumbnailView extends FrameLayout {
 
     final RequestBuilder<Bitmap> resizedRequest = applySizing(bitmap.diskCacheStrategy(DiskCacheStrategy.NONE));
     if (thumbnailUri != null) {
-      return resizedRequest.centerCrop();
+      return applyCensor(resizedRequest.centerCrop(), true);
     } else {
-      return resizedRequest;
+      return applyCensor(resizedRequest, false);
+    }
+  }
+
+  private <TranscodeType> RequestBuilder<TranscodeType> applyCensor(@NonNull RequestBuilder<TranscodeType> request, boolean centerCrop) {
+    if (!censorImages) {
+      return request;
+    }
+
+    if (centerCrop) {
+      return request.transform(new CenterCrop(), new PixelateTransformation());
+    } else {
+      return request.transform(new PixelateTransformation());
     }
   }
 

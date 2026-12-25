@@ -36,6 +36,10 @@ SHA-256: 6aa80fdf4a8cc13737cfb434fc0cde486f09cf8fcda21a67bea5ee1ca2700886
 SHA-1: 49ce310cdd0c09c8c34eb31a8005c6bf13f5a4f1
 ```
 
+## Image thumbnail censor
+
+This fork pixelates image thumbnails in chats so they must be opened full-screen to be read clearly. The feature is enabled by default and can be changed under **Settings > Privacy > Censor image thumbnails**. The interface uses the app's Material 3 theme and Android 16+ (API 36) is required.
+
 ## Features
 
 Molly has unique features compared to Signal:

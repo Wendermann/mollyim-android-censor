@@ -2790,6 +2790,13 @@ class ConversationFragment :
     viewModel.recipientSnapshot?.chatColors?.let { recyclerViewColorizer.setChatColors(it) }
 
     binding.conversationItemRecycler.adapter = ConcatAdapter(typingIndicatorAdapter, adapter)
+
+    viewLifecycleOwner.lifecycleScope.launch {
+      SignalStore.molly.imageCensorEnabledFlow.collect {
+        adapter.notifyDataSetChanged()
+      }
+    }
+
     multiselectItemDecoration = MultiselectItemDecoration(
       requireContext()
     ) { viewModel.wallpaperSnapshot }

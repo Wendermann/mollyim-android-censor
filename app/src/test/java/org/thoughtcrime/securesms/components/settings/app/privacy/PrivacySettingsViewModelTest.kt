@@ -56,6 +56,7 @@ class PrivacySettingsViewModelTest {
   val dispatcherRule = CoroutineDispatcherRule(testDispatcher)
 
   private var blockUnknown = false
+  private var imageCensor = true
   private var hiddenContactsAvailable = false
   private var readReceipts = false
   private var typingIndicators = false
@@ -81,6 +82,8 @@ class PrivacySettingsViewModelTest {
     every { PrivacySettingsRepository.hasPhoneNumber() } returns true
     every { PrivacySettingsRepository.isBlockUnknownEnabled() } answers { blockUnknown }
     every { PrivacySettingsRepository.setBlockUnknownEnabled(any()) } answers { blockUnknown = firstArg() }
+    every { PrivacySettingsRepository.isImageCensorEnabled() } answers { imageCensor }
+    every { PrivacySettingsRepository.setImageCensorEnabled(any()) } answers { imageCensor = firstArg() }
     every { PrivacySettingsRepository.isReadReceiptsEnabled() } answers { readReceipts }
     coEvery { PrivacySettingsRepository.setReadReceiptsEnabled(any()) } answers { readReceipts = firstArg() }
     every { PrivacySettingsRepository.isTypingIndicatorsEnabled() } answers { typingIndicators }
@@ -187,6 +190,16 @@ class PrivacySettingsViewModelTest {
 
     verify { PrivacySettingsRepository.setBlockUnknownEnabled(true) }
     assertThat(viewModel.state.value.blockUnknown).isTrue()
+  }
+
+  @Test
+  fun `ImageCensorToggled stores the setting`() = runTest(testDispatcher) {
+    val viewModel = createViewModel()
+
+    viewModel.onEvent(PrivacySettingsEvent.ImageCensorToggled(false))
+
+    verify { PrivacySettingsRepository.setImageCensorEnabled(false) }
+    assertThat(viewModel.state.value.imageCensorEnabled).isFalse()
   }
 
   @Test
