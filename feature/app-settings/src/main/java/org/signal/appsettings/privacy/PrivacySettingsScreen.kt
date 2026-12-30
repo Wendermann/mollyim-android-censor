@@ -53,6 +53,7 @@ object PrivacySettingsTestTags {
   const val ROW_PHONE_NUMBER = "row-phone-number"
   const val ROW_BLOCKED = "row-blocked"
   const val ROW_BLOCK_UNKNOWN = "row-block-unknown"
+  const val ROW_IMAGE_CENSOR = "row-image-censor"
   const val ROW_HIDDEN = "row-hidden"
   const val ROW_READ_RECEIPTS = "row-read-receipts"
   const val ROW_TYPING_INDICATORS = "row-typing-indicators"
@@ -188,6 +189,16 @@ fun PrivacySettingsScreen(
           label = stringResource(R.string.preferences__if_typing_indicators_are_disabled_you_wont_be_able_to_see_typing_indicators),
           onCheckChanged = { onEvent(PrivacySettingsEvent.TypingIndicatorsToggled(it)) },
           modifier = Modifier.testTag(PrivacySettingsTestTags.ROW_TYPING_INDICATORS)
+        )
+      }
+
+      item {
+        Rows.ToggleRow(
+          checked = state.imageCensorEnabled,
+          text = stringResource(R.string.preferences__censor_image_thumbnails),
+          label = stringResource(R.string.preferences__censor_image_thumbnails_summary),
+          onCheckChanged = { onEvent(PrivacySettingsEvent.ImageCensorToggled(it)) },
+          modifier = Modifier.testTag(PrivacySettingsTestTags.ROW_IMAGE_CENSOR)
         )
       }
 

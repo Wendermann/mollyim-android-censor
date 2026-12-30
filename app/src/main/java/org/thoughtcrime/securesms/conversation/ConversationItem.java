@@ -1545,7 +1545,8 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
                                                     thumbnailSlides,
                                                     showControls,
                                                     false,
-                                                    getDefaultBubbleColor(hasWallpaper));
+                                                    getDefaultBubbleColor(hasWallpaper),
+                                                    SignalStore.molly().getImageCensorEnabled());
       mediaThumbnailStub.require().setPlayOverlayForced(inlinePlaybackEnded);
       if (!messageRecord.isOutgoing()) {
         mediaThumbnailStub.require().setConversationColor(getDefaultBubbleColor(hasWallpaper));

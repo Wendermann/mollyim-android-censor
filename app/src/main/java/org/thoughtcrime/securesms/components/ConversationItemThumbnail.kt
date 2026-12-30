@@ -219,6 +219,18 @@ class ConversationItemThumbnail @JvmOverloads constructor(
     isPreview: Boolean,
     @ColorInt missingThumbnailBackgroundColor: Int
   ) {
+    setImageResource(requestManager, slides, showControls, isPreview, missingThumbnailBackgroundColor, false)
+  }
+
+  @UiThread
+  fun setImageResource(
+    requestManager: RequestManager,
+    slides: List<Slide>,
+    showControls: Boolean,
+    isPreview: Boolean,
+    @ColorInt missingThumbnailBackgroundColor: Int,
+    censorImages: Boolean
+  ) {
     if (slides.size == 1) {
       val slide = slides[0]
 
@@ -245,6 +257,7 @@ class ConversationItemThumbnail @JvmOverloads constructor(
 
       val attachment = slides[0].asAttachment()
 
+      thumbnail.get().setCensorImages(censorImages)
       thumbnail.get().setImageResource(requestManager, slides[0], showControls, isPreview, attachment.width, attachment.height, missingThumbnailBackgroundColor)
       touchDelegate = thumbnail.get().touchDelegate
     } else {
@@ -254,6 +267,7 @@ class ConversationItemThumbnail @JvmOverloads constructor(
       )
 
       state.applyState(thumbnail, album)
+      album.get().setCensorImages(censorImages)
       album.get().setSlides(requestManager, slides, showControls)
       touchDelegate = album.get().touchDelegate
     }
